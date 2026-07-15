@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bear Love Game 🧸💗</title>
+
+<style>
+*{
+box-sizing:border-box;
+font-family:'Comic Sans MS',cursive;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd1e8,#fff5fa);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.box{
+background:white;
+width:360px;
+padding:30px;
+border-radius:35px;
+text-align:center;
+box-shadow:0 0 30px pink;
+}
+
+.loading{
+font-size:28px;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.2);}
+}
+
+.bear{
+font-size:70px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-15px);}
+}
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:#ff69b4;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+}
+
+#no{
+position:absolute;
+}
+
+.flower{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{top:-50px;}
+to{top:100vh;}
+}
+
+.hidden{
+display:none;
+}
+
+.letter{
+animation:open 2s;
+}
+
+@keyframes open{
+from{
+opacity:0;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.heart{
+font-size:50px;
+animation:pulse 1s infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div id="loading" class="loading">
+🧸💗 Loading Love...
+</div>
+
+
+<div id="game" class="hidden">
+
+<div class="bear">🧸🌸</div>
+
+<h2 id="question"></h2>
+
+<button onclick="yes()">Yes 💕</button>
+<button id="no" onmouseover="moveNo()">No 😭</button>
+
+<p id="text"></p>
+
+</div>
+
+
+<div id="letter" class="hidden letter">
+
+<div class="heart">❤️</div>
+
+<h1>My Love Letter 💌</h1>
+
+<p>
+Dear My Special Person 💗<br><br>
+
+You are the sweetest surprise in my life.
+Your smile makes my world brighter.
+I created this little game just to make you happy.
+<br><br>
+
+Always keep smiling 🌸🧸<br>
+With lots of love ❤️
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+let questions=[
+"Do you like my cute bear? 🧸",
+"Do you like this surprise? 🌸",
+"Do I make you smile? 😊",
+"Am I special for you? 💕",
+"Will you always support me? ✨",
+"Will you stay with me forever? ❤️"
+];
+
+let index=0;
+
+
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("game").classList.remove("hidden");
+show();
+},3000);
+
+
+function show(){
+document.getElementById("question").innerHTML=questions[index];
+}
+
+
+function yes(){
+
+document.getElementById("text").innerHTML=
+"Yayyy 🥰💗 Cute answer!";
+
+index++;
+
+if(index<questions.length){
+setTimeout(show,700);
+}
+else{
+setTimeout(()=>{
+document.getElementById("game").style.display="none";
+document.getElementById("letter").classList.remove("hidden");
+},700);
+}
+
+}
+
+
+function moveNo(){
+
+let btn=document.getElementById("no");
+
+btn.style.left=Math.random()*250+"px";
+btn.style.top=Math.random()*250+"px";
+
+document.getElementById("text").innerHTML=
+"No button is shy 😭💗";
+
+}
+
+
+setInterval(()=>{
+
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML=["🌸","🌷","💗","✨"][Math.floor(Math.random()*4)];
+
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+f.remove();
+},9000);
+
+},400);
+
+
+</script>
+
+</body>
+</html>
